@@ -11,15 +11,18 @@ Catálogo online estático (HTML, CSS y JS, sin backend). Los pedidos salen por 
 | `styles.css` | Diseño |
 | `app.js` | Arma el catálogo, filtros, carruseles y los mensajes de WhatsApp |
 | `img/` | Fotos en WebP (900 px), logo e imagen para compartir (`og.jpg`) |
-| `fonts/` | Tipografías Fredoka y Nunito, servidas desde tu propio sitio |
+| `fonts/` | Tipografías Fredoka, Nunito y JetBrains Mono, servidas desde tu propio sitio |
+| `_headers`, `robots.txt` | Noindex de la versión de prueba (`_headers` funciona en Cloudflare Pages o Netlify, GitHub Pages lo ignora) |
 | `herramientas/optimizar_fotos.py` | Convierte fotos nuevas al formato del sitio |
 
 ## Antes de publicar (ya configurado)
 
 1. **WhatsApp**: en `data.js`, ya está `whatsapp: "5491159818942"`
    (549 + código de área sin 0 + número sin 15).
-2. **Dirección del sitio**: en `index.html`, ya figura `https://elulises15.github.io/printfactory3d/` (canonical, og:url, og:image y datos estructurados).
+2. **Dirección del sitio**: en `index.html`, ya figura `https://elulises15.github.io/printfactory3d/` (og:url, og:image y datos estructurados).
    WhatsApp necesita esa URL completa para mostrar la vista previa con foto.
+
+3. **Versión de prueba**: el sitio no se indexa (`<meta name="robots">` en `index.html` y `X-Robots-Tag` en `_headers`) y muestra un aviso amarillo arriba. Para salir en buscadores, sacá esas dos cosas y el aviso `.demo`, y agregá el `canonical` con la URL final.
 
 ## Publicar en GitHub Pages
 

@@ -174,7 +174,10 @@
       precio,
       h("p", { class: "card__resumen", text: p.resumen }),
       variantes,
-      h("ul", { class: "details", style: `--c:${color}` }, p.detalles.map((d) => h("li", { text: d }))),
+      // En el celu arrancan cerrados para que el catálogo no sea eterno
+      h("details", { class: "more", open: matchMedia("(min-width: 640px)").matches },
+        h("summary", { text: "Ver detalles" }),
+        h("ul", { class: "details", style: `--c:${color}` }, p.detalles.map((d) => h("li", { text: d })))),
       p.nota ? h("p", { class: "nota", text: p.nota }) : null,
       h("div", { class: "card__cta" }, boton)
     );
@@ -196,10 +199,14 @@
 
   function filtrar(id, desdeClick) {
     let visibles = 0;
+    lista.dataset.filtro = id;
     lista.querySelectorAll(".card").forEach((card) => {
       const ok = id === "todos" || card.dataset.cats.split(" ").includes(id);
       card.hidden = !ok;
       if (ok) visibles++;
+      // Respuesta al filtro: las tarjetas que quedan se "imprimen" de abajo hacia arriba
+      card.classList.remove("is-printing");
+      if (ok && desdeClick) { void card.offsetWidth; card.classList.add("is-printing"); }
     });
     chips.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === id)));
     const nombre = id === "todos" ? "todas las categorías" : (catById[id] || {}).nombre;
