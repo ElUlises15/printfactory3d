@@ -65,7 +65,7 @@
 
   /* ---------- Links generales ---------- */
   document.querySelectorAll(".js-wa").forEach((a) => {
-    a.href = waUrl(MSG_GENERAL);
+    a.href = waUrl(a.dataset.msg === "quote" ? saludo + " Quiero cotizar una impresión 3D. La pieza y cantidad que necesito son:" : MSG_GENERAL);
     a.target = "_blank";
     a.rel = "noopener";
   });
@@ -182,7 +182,7 @@
       h("div", { class: "card__cta" }, boton)
     );
 
-    return h("li", { class: "card", "data-cats": p.categorias.join(" "), "aria-labelledby": tituloId }, media, body);
+    return h("li", { id: "pieza-" + p.id, class: "card", "data-cats": p.categorias.join(" "), "aria-labelledby": tituloId }, media, body);
   }
 
   PRODS.forEach((p) => lista.append(tarjeta(p)));

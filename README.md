@@ -19,10 +19,16 @@ Catálogo online estático (HTML, CSS y JS, sin backend). Los pedidos salen por 
 
 1. **WhatsApp**: en `data.js`, ya está `whatsapp: "5491159818942"`
    (549 + código de área sin 0 + número sin 15).
-2. **Dirección del sitio**: en `index.html`, ya figura `https://elulises15.github.io/printfactory3d/` (og:url, og:image y datos estructurados).
+2. **Dirección del sitio**: en `index.html`, ya figura `https://printfactory3d.pages.dev/` (og:url, og:image y datos estructurados).
    WhatsApp necesita esa URL completa para mostrar la vista previa con foto.
 
-3. **Versión de prueba**: el sitio no se indexa (`<meta name="robots">` en `index.html` y `X-Robots-Tag` en `_headers`) y muestra un aviso amarillo arriba. Para salir en buscadores, sacá esas dos cosas y el aviso `.demo`, y agregá el `canonical` con la URL final.
+3. **Versión de prueba**: el sitio no se indexa (`<meta name="robots">` en `index.html` y `X-Robots-Tag` en `_headers`) y muestra un aviso de vista previa arriba. Para salir en buscadores, sacá esas dos cosas y el aviso `.demo`, y verificá el `canonical` con la URL final.
+
+## Visor opcional
+
+Solo para geometría propia autorizada para descarga pública. En data.js, agregá a la ficha el campo `modelo: "img/pieza.json"` con su ruta local. El archivo debe contener `vertices` (ternas XYZ centradas en el origen, eje Y vertical y radio máximo 1) y `faces` (ternas de índices desde cero). Usá una malla simplificada de hasta 12.000 triángulos y 24.000 vértices. Probá las vistas antes de subirla. La primera foto funciona como respaldo.
+
+El módulo visor.js se carga al abrir el diálogo y proyecta la malla en Canvas 2D sin WebGL. Ordena las caras por profundidad media, por lo que piezas con superficies que se cruzan pueden mostrar artefactos. El nudo es un ejemplo matemático independiente del catálogo.
 
 ## Publicar en GitHub Pages
 
