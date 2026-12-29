@@ -42,6 +42,7 @@
     "sameAs": ["https://www.instagram.com/printfactory3d.ba/"]
   }
   </script>
+  <link rel="stylesheet" href="studio.css?v=29">
 </head>
 <body>
   <a class="skip" href="#catalogo">Saltar al catálogo</a>
@@ -71,22 +72,22 @@
       <div class="wrap exhibit">
         <div>
           <p class="stamp">Impresión 3D · Sourigues, Berazategui</p>
-          <h1 id="hero-title">Objetos con <em>tu toque.</em></h1>
-          <p class="intro">Desde un mate con tu nombre hasta un stand QR para tu local. Elegí una pieza del catálogo o contanos qué querés imprimir.</p>
+          <h1 id="hero-title">Tu marca, <em>en 3D.</em></h1>
+          <p class="intro">Stands QR para tu mostrador, llaveros con tu logo y piezas para regalar. Elegí un diseño o pedinos una cotización a medida.</p>
           <div class="hero__cta">
             <a class="btn btn--wa js-wa" data-msg="quote" href="https://wa.me/5491159818942?text=Hola%2C%20quiero%20cotizar%20una%20pieza" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico"><use href="#i-wa"/></svg>Cotizar por WhatsApp</a>
-            <a class="btn browse" href="#catalogo">Ver catálogo ↓</a>
+            <a class="btn browse" href="#catalogo">Ver catálogo</a>
           </div>
-          <button class="launch" hidden type="button">↻ Probar visor 3D · Demo</button>
+          <button class="launch" hidden type="button">Explorar en 3D</button>
         </div>
         <figure class="feature">
-          <img id="feature-photo" src="img/cactibuddy-1.webp" alt="Macetita con carita y patitas" width="900" height="900" fetchpriority="high">
-          <figcaption><a href="#catalogo" id="focus-item">Macetita Cactibuddy ↗</a></figcaption>
+          <img id="feature-photo" src="img/stand-qr-1.webp" alt="Stand doble QR de mostrador" width="900" height="900" fetchpriority="high">
+          <figcaption><a href="#catalogo" id="focus-item">Stand doble QR</a></figcaption>
           <div class="thumbs" aria-label="Piezas destacadas" role="group"></div>
         </figure>
       </div>
       <div class="wrap spools">
-        <p id="spools-label">Lo imprimimos en estos colores:</p>
+        <p id="spools-label">Consultá por estos colores</p>
         <ul class="spools__list" aria-labelledby="spools-label">
             <li style="--c:#FFFFFF"><i aria-hidden="true"></i>Blanco</li>
             <li style="--c:#1D1D1F"><i aria-hidden="true"></i>Negro</li>
@@ -105,7 +106,7 @@
       <div class="wrap">
         <div class="section__head">
           <h2 id="cat-title">Catálogo</h2>
-          <p>Tocá <strong>Pedir</strong> y te abre WhatsApp con el mensaje listo. Después coordinamos color y entrega.</p>
+          <p>Elegí el modelo y tocá <strong>Pedir</strong> para consultar por color, disponibilidad y entrega en WhatsApp.</p>
         </div>
       </div>
       <div class="filters" role="group" aria-label="Filtrar por categoría">
@@ -138,11 +139,13 @@
               <div><h3>Llaveros con logo</h3><p>Producción por cantidad, con tus datos en el reverso. A cotizar.</p></div>
             </li>
           </ul>
+          <div class="joint"><h3>Tu mostrador y tu web</h3><p>¿Querés que el QR abra tu menú o catálogo? Consultá por un proyecto junto con Web Factory. Cotizamos según el contenido y la cantidad de soportes.</p>
+          <button type="button" data-brief="menú digital">Menú + QR ↗</button> <button type="button" data-brief="catálogo web">Catálogo + QR ↗</button></div>
         </div>
 
         <form class="form" id="form-negocios" novalidate>
           <h3>Pedí tu cotización</h3>
-          <p class="form__hint">Completá lo que sepas y te lo mandamos por WhatsApp. Después nos pasás el logo por ahí.</p>
+          <p class="form__hint">Prepará tu mensaje y revisalo en WhatsApp. Podés adjuntar tu logo en el chat.</p>
           <div class="field">
             <label for="n-nombre">Tu nombre</label>
             <input id="n-nombre" name="nombre" autocomplete="name" aria-describedby="n-error" required>
@@ -158,7 +161,7 @@
               <option>Stand doble QR</option>
               <option>Tarjetas QR</option>
               <option>Llaveros con logo</option>
-              <option>Otra cosa por cantidad</option>
+              <option>Otra cosa por cantidad</option><option>Consulta por stand QR y menú digital</option><option>Consulta por stand QR y catálogo web</option>
             </select>
           </div>
           <div class="field">
@@ -269,20 +272,34 @@
 
   <script src="data.js"></script>
   <dialog id="viewer" aria-labelledby="model-name">
-    <form method="dialog"><button aria-label="Cerrar visor">×</button></form>
-    <h2 id="model-name">Demo 3D</h2>
-    <p id="model-note"></p>
-    <div class="viewport">
-      <img src="nudo.svg" alt="Nudo geométrico de demostración" width="400" height="400">
-      <canvas tabindex="0" aria-label="Modelo 3D giratorio" aria-describedby="instructions" hidden width="800" height="800"></canvas>
+    <div class="bar"><h2 id="model-name">Pieza</h2><form method="dialog"><button aria-label="Cerrar visor">×</button></form></div>
+    <div class="workbench">
+      <div class="scene">
+        <div class="assembly" hidden>
+          <div role="group" aria-label="Montaje"><button aria-pressed="true">Armado</button><button aria-pressed="false">Desarmado</button></div>
+          <select id="part" aria-label="Inspeccionar pieza" hidden></select>
+        </div>
+        <div class="plot">
+          <img alt="">
+          <canvas tabindex="0" aria-label="Modelo giratorio" aria-describedby="instructions" hidden></canvas>
+          <div class="ruler" hidden><span></span></div>
+          <div class="zoom" hidden><button aria-label="Acercar">+</button><button aria-label="Alejar">−</button></div>
+        </div>
+        <div class="views" role="group" aria-label="Punto de vista" hidden>
+          <button>Frente</button><button>Perfil</button><button>Dorso</button><button>Arriba</button><button>Reiniciar</button>
+        </div>
+        <p id="instructions" role="status"></p>
+      </div>
+      <div class="settings">
+        <div class="choose"><label for="which">Variante</label><select id="which"></select></div>
+        <div class="dimensions" hidden></div>
+        <div class="tones"><p>Color · <output id="tone"></output></p><div role="group" aria-label="Color de la pieza"></div></div>
+        <p id="model-note"></p>
+        <a class="btn btn--wa" target="_blank" rel="noopener" id="quote">Consultar por WhatsApp</a>
+      </div>
     </div>
-    <div class="controls" hidden>
-      <button aria-label="Girar a la izquierda">←</button><button aria-label="Girar a la derecha">→</button>
-      <button aria-label="Alejar">−</button><button aria-label="Acercar">+</button><button>Reiniciar</button>
-    </div>
-    <p id="instructions" role="status">Cargando vista 3D…</p>
   </dialog>
   <script src="app.js?v=2"></script>
-  <script src="showroom.js"></script>
+  <script src="showroom.js?v=29"></script>
 </body>
 </html>

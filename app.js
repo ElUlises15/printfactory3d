@@ -197,7 +197,12 @@
     return b;
   });
 
+  const picker = h('select',{id:'category-picker','aria-label':'Filtrar por categoría'});
+  for(const b of chips)picker.add(new Option(b.dataset.cat==='todos'?'Todas las categorías':b.textContent,b.dataset.cat));
+  filtros.after(picker);
+  picker.onchange=()=>filtrar(picker.value,true);
   function filtrar(id, desdeClick) {
+    picker.value=id;
     let visibles = 0;
     lista.dataset.filtro = id;
     lista.querySelectorAll(".card").forEach((card) => {

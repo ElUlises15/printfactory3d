@@ -100,3 +100,7 @@ y entrá a `http://localhost:8000`.
 - Link directo a una categoría, para tus historias o la bio: `.../printfactory3d/?categoria=mates`
   (también `hogar`, `negocios`, `mascotas`, `coleccionables`, `navidad`).
 - Si WhatsApp sigue mostrando una vista previa vieja después de cambiar `og.jpg`, agregá `?v=2` al final del link que compartís.
+
+## Visor de revisión
+
+Las vistas de stand y tarjeta son demostraciones simplificadas de las dimensiones y el montaje de los productos. Los QR de prueba se generaron con enlaces públicos de la marca. Los archivos de fabricación quedan fuera del repositorio. El visor carga las mallas al abrirlo, usa Three.js con alternativa por CPU y muestra una foto si falla la descarga.
