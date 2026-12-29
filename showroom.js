@@ -123,7 +123,7 @@
   }
   const launch=$('.launch');
   if(dialog.showModal){
-    launch.hidden=false;launch.textContent='Explorar demo 3D';
+    launch.hidden=false;
     launch.onclick=()=>open(products.find(p=>p.id===launch.dataset.piece));
     for(const p of products.filter(p=>models[p.id])){
       const button=document.createElement('button');
